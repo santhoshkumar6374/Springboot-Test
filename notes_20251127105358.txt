@@ -1,0 +1,178 @@
+11.27 10:53 AM
+In pom.xml Add Dependencies
+Add JUnit for Testing
+<dependencies>
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>5.10.1</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+
+Add Plugin (Optional)
+To ensure proper compilation with Maven, add the Maven Compiler Plugin:
+
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.11.0</version>
+            <configuration>
+                <source>24</source>
+                <target>24</target>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+
+For Exp. No. 2 – to run tests we add the following dependencies
+
+1. Add JUnit 5 Dependency
+
+<dependencies>
+    <!--  JUnit 5 for regression/unit testing -->
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>5.10.1</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+
+2. Ensure Surefire Plugin (Optional but Recommended)
+Maven uses the Surefire Plugin to run tests. In many cases, it's auto-included — but for Azure pipelines, it's better to explicitly add it:
+
+<build>
+    <plugins>
+        <!-- Compiler plugin -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.11.0</version>
+            <configuration>
+                <source>24</source>
+                <target>24</target>
+            </configuration>
+        </plugin>
+
+        <!--  Surefire plugin for running tests -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.1.2</version>
+        </plugin>
+    </plugins>
+</build>
+
+
+Create Your Java Class
+Inside src/main/java/org/example/, create a file:
+
+package org.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello from Maven!");
+    }
+}
+
+Run the Class
+Right-click App.java → Run
+
+Test Code (JUnit)
+The test folder should be:
+
+src/
+ └── test/
+      └── java/
+           └── org.example/
+                 └── AppTest.java ✅ (you will create this)
+
+Steps to add a test:
+1.	Right-click src/test/java
+2.	Go to: New → Java Class
+3.	Name it: AppTest
+4.	Add the following JUnit 5 test:
+
+package org.example;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class AppTest {
+
+    @Test
+    public void testAddition() {
+        assertEquals(4, 2 + 2, "Addition test failed");
+    }
+}
+
+
+Right-click the pom.xml → click "Reload Project" to update dependencies.
+
+Recommended Git + GitHub Setup (via SSH)
+
+ Step 1: Install Git (if not installed)
+ Step 2: Configure Git Identity
+$ git config --global user.name "Your_Name"
+$ git config --global user.email your_email@example.com
+ Step 3: Create SSH Key
+This step connects your local Git to GitHub securely using SSH:
+$ ssh-keygen -t rsa -b 4096 -C your_email@example.com
+Then copy your public key:
+$ cat ~/.ssh/id_rsa.pub
+ Step 4: Add SSH Key to GitHub
+1.	Go to GitHub → Profile → Settings → SSH and GPG Keys
+2.	Click “New SSH Key”
+3.	Give a name (e.g., My IntelliJ Dev Machine)
+4.	Paste the contents of id_rsa.pub
+ Step 5: Create GitHub Repository
+1.	Go to https://github.com
+2.	Click New Repository
+3.	Use same name as your Maven project (e.g., MyMavenApp)
+4.	Choose Private (if you prefer)
+5.	Don’t initialize with README or .gitignore (your project already has them)
+ Step 6: Connect Local Project to GitHub via SSH
+From your IntelliJ terminal:
+$ git init
+$ git remote add origin git@github.com:your-username/your-repo.git
+($ git remote add origin git@github.com:Evangelin Monica/MyMavenApp.git)
+ Step 7: Add & Push Code
+$ git add .
+$ git commit -m "First Commit"
+$ git branch -M main
+$ git push -u origin main
+
+Steps to Create a Maven Build Pipeline in Azure
+ Step 1: Connect Azure DevOps to GitHub
+1.	Go to your Azure DevOps project.
+2.	Click on Pipelines > New Pipeline.
+3.	Choose GitHub as the code source.
+4.	Authorize Azure DevOps to access your GitHub repo.
+5.	Select your repo: EvangelinMonica/MyMavenApp.
+
+Conform & Install
+
+  You will be redirected to GitHub (if not already signed in).
+  GitHub will ask if you want to authorize Azure Pipelines.
+  Click Authorize AzurePipelines to continue.
+
+  Azure DevOps will fetch your GitHub repo list.
+  You’ll then be able to select your Maven project repository (MyMavenApp).
+  The pipeline wizard continues as expected.
+
+
+Why This Message?
+	It clearly indicates that a Continuous Integration (CI) setup has been initialized.
+	Makes your Git history easier to understand.
+	Used widely across Azure DevOps setups.
+
+What Happens Next?
+After committing, Azure Pipelines will:
+1.	Create a new pipeline for your project.
+2.	Trigger a build using the instructions from azure-pipelines.yml.
+3.	Show build status (Success/Fail) in the Azure DevOps portal.
+
+
